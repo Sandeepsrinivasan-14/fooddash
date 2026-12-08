@@ -1,6 +1,7 @@
 import React, { createContext, useReducer, useEffect, useContext } from 'react';
 import AppReducer from '../reducer/AppReducer';
 import { MOCK_ORDERS } from '../services/mockData';
+import { loadOrders, saveOrders } from '../services/orderStorage';
 
 export const AppContext = createContext();
 
@@ -9,13 +10,13 @@ const getInitialTheme = () => {
 };
 
 export const AppProvider = ({ children }) => {
-  const [state, dispatch] = useReducer(AppReducer, {
-    orders: [],
+  const [state, dispatch] = useReducer(AppReducer, undefined, () => ({
+    orders: loadOrders(() => globalThis.localStorage, MOCK_ORDERS),
     filteredRestaurant: '',
-    loading: true,
+    loading: false,
     error: null,
     theme: getInitialTheme(),
-  });
+  }));
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', state.theme);
@@ -23,12 +24,8 @@ export const AppProvider = ({ children }) => {
   }, [state.theme]);
 
   useEffect(() => {
-    // Simulate a brief loading delay so the skeleton is visible, then load mock data
-    const timer = setTimeout(() => {
-      dispatch({ type: 'SET_ORDERS', payload: MOCK_ORDERS });
-    }, 800);
-    return () => clearTimeout(timer);
-  }, []);
+    saveOrders(() => globalThis.localStorage, state.orders);
+  }, [state.orders]);
 
   return (
     <AppContext.Provider value={{ state, dispatch }}>

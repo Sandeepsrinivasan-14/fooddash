@@ -84,6 +84,8 @@ npm run dev
 
 Open [http://localhost:5173](http://localhost:5173) in your browser.
 
+New orders, status changes, and deletions are saved in the current browser. The first visit starts with sample orders. Each browser keeps its own order list.
+
 ### Build for Production
 
 ```bash
