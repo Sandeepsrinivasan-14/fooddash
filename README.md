@@ -146,7 +146,6 @@ src/
 | UI Framework | React 19 |
 | Build Tool | Vite 8 |
 | Routing | React Router 7 |
-| HTTP Client | Axios (mock data mode) |
 | Charts | Custom SVG (zero dependencies) |
 | Icons | Custom inline SVG icon set (`src/components/Icon.jsx`) |
 | Styling | Pure CSS with CSS custom properties |
